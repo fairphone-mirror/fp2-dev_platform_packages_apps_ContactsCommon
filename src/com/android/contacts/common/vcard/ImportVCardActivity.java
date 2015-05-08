@@ -1002,9 +1002,9 @@ public class ImportVCardActivity extends Activity {
      * - When multiple vCard files are available, asks a user to select one.
      */
     private void doScanExternalStorageAndImportVCard() {
-        // TODO: should use getExternalStorageState().
-        final File file = Environment.getExternalStorageDirectory();
-        if (!file.exists() || !file.isDirectory() || !file.canRead()) {
+        final File file = Environment.getSecondaryStorageDirectory();
+        if ((file == null)
+               || (!file.exists() || !file.isDirectory() || !file.canRead())) {
             showDialog(R.id.dialog_sdcard_not_found);
         } else {
             mVCardScanThread = new VCardScanThread(file);
