@@ -664,6 +664,18 @@ public class MoreContactUtils {
         return enabledSimCount;
     }
 
+    private static Uri getContentUri(int subscription) {
+        Uri uri = null;
+        int[] subId = SubscriptionManager.getSubId(subscription);
+
+        if (subId != null && TelephonyManager.getDefault().isMultiSimEnabled()) {
+            uri = Uri.parse(SimContactsConstants.SIM_SUB_URI + subId[0]);
+        } else {
+            uri = Uri.parse(SimContactsConstants.SIM_URI);
+        }
+        return uri;
+    }
+
     public static int getSimFreeCount(Context context, int sub) {
         String accountName = getAcount(sub).name;
         int count = 0;
@@ -672,13 +684,8 @@ public class MoreContactUtils {
             return 0;
         }
 
-        Cursor queryCursor = context.getContentResolver().query(
-                RawContacts.CONTENT_URI,
-                new String[] {
-                    RawContacts._ID
-                },
-                RawContacts.ACCOUNT_NAME + " = '" + accountName + "' AND " + RawContacts.DELETED
-                        + " = 0", null, null);
+        Uri uri = getContentUri(sub);
+        Cursor queryCursor = context.getContentResolver().query(uri,null, null, null, null);
         if (queryCursor != null) {
             try {
                 count = queryCursor.getCount();
