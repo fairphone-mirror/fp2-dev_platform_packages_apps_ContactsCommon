@@ -28,6 +28,7 @@ import android.provider.ContactsContract.Contacts;
 import android.provider.ContactsContract.Directory;
 import android.provider.ContactsContract.RawContacts;
 import android.provider.ContactsContract.SearchSnippets;
+import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.view.View;
 
@@ -158,6 +159,19 @@ public class DefaultContactListAdapter extends ContactListAdapter {
         loader.setUri(uri);
     }
 
+    private boolean AreSimAbsent() {
+        TelephonyManager tm = TelephonyManager.getDefault();
+        int numPhones = tm.getPhoneCount();
+        boolean absent = true;
+        for (int i = 0; i< numPhones; i++) {
+            if (tm.getSimState(i) != TelephonyManager.SIM_STATE_ABSENT) {
+                absent = false;
+                break;
+            }
+        }
+        return absent;
+    }
+
     private void configureSelection(
             CursorLoader loader, long directoryId, ContactListFilter filter) {
         if (filter == null) {
@@ -179,7 +193,7 @@ public class DefaultContactListAdapter extends ContactListAdapter {
                 // We have already added directory=0 to the URI, which takes care of this
                 // filter
                 // Do not show contacts in SIM card when airplane mode is on
-                if (isAirMode) {
+                if (isAirMode || AreSimAbsent()) {
                     appendUriQueryParameterWithoutSim(loader, RawContacts.ACCOUNT_TYPE,
                             SimAccountType.ACCOUNT_TYPE);
                 } else if (!TextUtils.isEmpty(disabledSimFilter)) {
