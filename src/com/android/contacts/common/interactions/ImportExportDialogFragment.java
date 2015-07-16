@@ -473,6 +473,7 @@ public class ImportExportDialogFragment extends AnalyticsDialogFragment
 
             Log.d(TAG, "freeSimCount = " + freeSimCount);
             String emails = null;
+            int totalEmptyCount = 0;
                 if (contactList != null) {
                     Iterator<String[]> iterator = contactList.iterator();
                     while (iterator.hasNext() && !canceled && !isAirplaneMode && isSimCardLoaded) {
@@ -520,6 +521,7 @@ public class ImportExportDialogFragment extends AnalyticsDialogFragment
                                 && 0 == arrayEmail.size()) {
                             mToastHandler.sendMessage(mToastHandler.obtainMessage(
                                     TOAST_EXPORT_NO_PHONE_OR_EMAIL, name));
+                            totalEmptyCount++;
                             continue;
                         }
 
@@ -645,7 +647,9 @@ public class ImportExportDialogFragment extends AnalyticsDialogFragment
                     mToastHandler.sendMessage(mToastHandler.obtainMessage(TOAST_EXPORT_CANCELED,
                             insertCount, 0));
                 } else {
-                    mToastHandler.sendEmptyMessage(TOAST_EXPORT_FINISHED);
+                    if (totalEmptyCount != contactList.size()) {
+                        mToastHandler.sendEmptyMessage(TOAST_EXPORT_FINISHED);
+                    }
                 }
             }
             isExportingToSIM = false;
