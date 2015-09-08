@@ -272,6 +272,7 @@ public abstract class ContactEntryListFragment<T extends ContactEntryListAdapter
         if (mContext != null) {
             mContext.registerReceiver(mSIMStateReceiver, filter);
         }
+        loadPreferences();
     }
 
     public void restoreSavedState(Bundle savedState) {
