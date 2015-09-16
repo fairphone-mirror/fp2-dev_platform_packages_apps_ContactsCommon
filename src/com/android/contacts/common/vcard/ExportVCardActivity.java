@@ -156,7 +156,7 @@ public class ExportVCardActivity extends Activity implements ServiceConnection,
             return;
         }
 
-        final File targetDirectory = Environment.getExternalStorageDirectory();
+        final File targetDirectory = Environment.getSecondaryStorageDirectory();
         if (!(targetDirectory.exists() &&
                 targetDirectory.isDirectory() &&
                 targetDirectory.canRead()) &&
